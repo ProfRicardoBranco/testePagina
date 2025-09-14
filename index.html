@@ -1,0 +1,209 @@
+<!--
+webpage_gallery.html
+Coloque as 6 imagens (img1.png ... img6.png) no mesmo diretório deste arquivo.
+Abra este arquivo no navegador para visualizar.
+-->
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Galeria — Visual solicitado</title>
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --accent: #7c3aed; /* roxo suave */
+      --glass: rgba(255,255,255,0.04);
+      --gap: 18px;
+      font-family: Inter, Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%);
+      color:#eee;
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:36px;
+    }
+
+    .frame{
+      width:100%;
+      max-width:1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:22px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4c1d95);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:20px;box-shadow:0 6px 18px rgba(124,58,237,0.18);
+    }
+    h1{font-size:18px;margin:0}
+    p.lead{margin:0;color:rgba(255,255,255,0.7);font-size:13px}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:var(--gap);
+      margin-top:18px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      overflow:hidden;
+      position:relative;
+      min-height:180px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:transform .28s ease, box-shadow .28s ease;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+
+    .card img{display:block;width:100%;height:100%;object-fit:cover}
+
+    .meta{
+      position:absolute;left:12px;bottom:12px;padding:8px 10px;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));backdrop-filter:blur(6px);
+      font-size:13px;color:#fff;
+      display:flex;gap:8px;align-items:center;
+    }
+    .meta .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 4px 14px rgba(124,58,237,0.28)}
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:32px;z-index:60;
+    }
+    .lightbox.show{display:flex}
+    .lb-bg{position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,4,12,0.7), rgba(2,4,12,0.85));backdrop-filter:blur(8px)}
+    .lb-content{position:relative;max-width:92vw;max-height:90vh;display:flex;align-items:center;gap:10px}
+    .lb-img{max-width:84vw;max-height:90vh;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(2,6,23,0.7);}
+    .lb-img img{display:block;max-width:100%;height:auto}
+
+    .lb-controls{display:flex;flex-direction:column;gap:8px}
+    .btn{
+      background:var(--glass);border:none;padding:10px 12px;border-radius:10px;color:#fff;cursor:pointer;font-weight:600;backdrop-filter:blur(6px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .btn:active{transform:translateY(1px)}
+
+    .caption{color:rgba(255,255,255,0.9);font-weight:600;margin-top:10px;text-align:center}
+
+    /* responsive */
+    @media (max-width:900px){
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .gallery{grid-template-columns:repeat(1,1fr)}
+      header{gap:10px}
+      .logo{width:48px;height:48px}
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <div class="logo">WG</div>
+      <div>
+        <h1>Galeria — Visual solicitado</h1>
+        <p class="lead">Clique em qualquer miniatura para ampliar. Use ← → ou Esc no teclado.</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="gallery" id="gallery">
+        <!-- 6 imagens: img1.png ... img6.png -->
+        <div class="card" data-index="0"><img src="img1.png" alt="Imagem 1"><div class="meta"><span class="dot"></span><span>Imagem 1</span></div></div>
+        <div class="card" data-index="1"><img src="img2.png" alt="Imagem 2"><div class="meta"><span class="dot"></span><span>Imagem 2</span></div></div>
+        <div class="card" data-index="2"><img src="img3.png" alt="Imagem 3"><div class="meta"><span class="dot"></span><span>Imagem 3</span></div></div>
+        <div class="card" data-index="3"><img src="img4.png" alt="Imagem 4"><div class="meta"><span class="dot"></span><span>Imagem 4</span></div></div>
+        <div class="card" data-index="4"><img src="img5.png" alt="Imagem 5"><div class="meta"><span class="dot"></span><span>Imagem 5</span></div></div>
+        <div class="card" data-index="5"><img src="img6.png" alt="Imagem 6"><div class="meta"><span class="dot"></span><span>Imagem 6</span></div></div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lb-bg" id="lb-bg"></div>
+        <div class="lb-content" role="dialog" aria-modal="true">
+          <div class="lb-img" id="lb-img"><img src="" alt="Ampliada"></div>
+          <div class="lb-controls">
+            <button class="btn" id="prev">←</button>
+            <button class="btn" id="next">→</button>
+            <button class="btn" id="close">Fechar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="caption" id="caption">Nenhuma imagem selecionada</div>
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      const gallery = document.getElementById('gallery');
+      const cards = Array.from(gallery.querySelectorAll('.card'));
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.querySelector('#lb-img img');
+      const caption = document.getElementById('caption');
+      let idx = 0;
+      const imgNames = ['img1.png','img2.png','img3.png','img4.png','img5.png','img6.png'];
+
+      function openLightbox(i){
+        idx = (i + imgNames.length) % imgNames.length;
+        lbImg.src = imgNames[idx];
+        lbImg.alt = 'Imagem ' + (idx+1);
+        caption.textContent = 'Imagem ' + (idx+1) + ' — ' + imgNames[idx];
+        lb.classList.add('show');
+        lb.setAttribute('aria-hidden','false');
+      }
+      function closeLightbox(){
+        lb.classList.remove('show');
+        lb.setAttribute('aria-hidden','true');
+      }
+      function next(){ openLightbox(idx+1) }
+      function prev(){ openLightbox(idx-1) }
+
+      cards.forEach(c=> c.addEventListener('click', ()=> openLightbox(Number(c.dataset.index))));
+      document.getElementById('close').addEventListener('click', closeLightbox);
+      document.getElementById('next').addEventListener('click', next);
+      document.getElementById('prev').addEventListener('click', prev);
+      document.getElementById('lb-bg').addEventListener('click', closeLightbox);
+
+      // keyboard
+      window.addEventListener('keydown', (e)=>{
+        if(lb.classList.contains('show')){
+          if(e.key === 'Escape') closeLightbox();
+          if(e.key === 'ArrowRight') next();
+          if(e.key === 'ArrowLeft') prev();
+        }
+      });
+
+      // graceful fallback: if image missing, show placeholder style
+      cards.forEach((card,i)=>{
+        const img = card.querySelector('img');
+        img.addEventListener('error', ()=>{
+          card.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;padding:20px;color:rgba(255,255,255,0.6);font-weight:700">img'+(i+1)+'.png<br><small style="font-weight:400;color:rgba(255,255,255,0.45)">Coloque o arquivo na mesma pasta</small></div>';
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
